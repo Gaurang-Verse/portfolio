@@ -223,6 +223,11 @@ export default async function ProjectPage({
           <div className="mt-6 max-w-2xl">
             <List items={project.results.notes} tone="accent" />
           </div>
+          {project.results.extraTables?.map((tb) => (
+            <div key={tb.caption} className="mt-10">
+              <ResultsTable table={tb} />
+            </div>
+          ))}
         </Block>
 
         {project.lessons.length > 0 ? (

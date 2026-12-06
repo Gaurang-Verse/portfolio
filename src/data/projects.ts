@@ -9,6 +9,8 @@ export type ResultsTable = {
   rows: string[][];
   /** Index of the row to emphasise. */
   highlight?: number;
+  /** Text-heavy table: left-aligned, no monospace. */
+  textual?: boolean;
 };
 
 export type Project = {
@@ -32,7 +34,7 @@ export type Project = {
   data: { source: string; detail: string; license: string };
   architecture: { label: string; detail?: string }[];
   methodology: { title: string; body: string }[];
-  results: { table: ResultsTable; notes: string[] };
+  results: { table: ResultsTable; notes: string[]; extraTables?: ResultsTable[] };
   /** Optional. The section is hidden when empty. */
   lessons: { title: string; body: string }[];
   limitations: string[];
@@ -318,23 +320,31 @@ export const PROJECTS: Project[] = [
     methodology: [
       {
         title: "Freeze the big model",
-        body: "MMS-1B stays frozen. Only a newly initialised adapter and a 75-class character CTC layer train, 2,247,243 parameters in all. The full-data run used 1,000 fixed steps in FP16 on one NVIDIA T4 and took 5,413 seconds.",
+        body: "MMS-1B stays frozen. Only a newly initialised adapter and a 75-class character CTC layer train, 2,247,243 parameters in all (about 0.23% of the full model). The full-data run used 1,000 fixed steps in FP16 on one NVIDIA T4: batch 2 with 8 accumulation steps for an effective batch of 16, learning rate 1e-3, 100 warm-up steps, 5,413 seconds. There was no early stopping and no checkpoint chosen on development data.",
       },
       {
         title: "Clean the text identically",
-        body: "Transcripts are NFC normalised, zero-width joiners are removed, unsupported symbols become spaces, and the same normalisation is applied to references and model output, so the error rates compare like with like.",
+        body: "Rows without audio or a transcript, rows containing Roman script and rows that become empty are removed. Transcripts are NFC normalised, zero-width joiners are removed, unsupported symbols become spaces, and the same normalisation is applied to references and model output, so the error rates compare like with like. Speaker overlap between train, development and test was checked and is zero.",
+      },
+      {
+        title: "Compare against a matched reference",
+        body: "The pretrained MMS-Marathi package transcribes the same ordered test utterances with the same greedy decoding and normalisation. The CER difference is a paired bootstrap over 2,000 resamples of the test utterances. It measures test-set uncertainty, not retraining variability.",
       },
       {
         title: "Sweep the label budget",
-        body: "Separate adapters were trained with 5, 10, 25, 50 and 100 labelled utterances, three seeds each, and every run was scored on all 1,199 test utterances. Fifteen runs took 72 minutes in total.",
+        body: "Separate adapters were trained with 5, 10, 25, 50 and 100 labelled utterances for 30 epochs, seeds 42, 43 and 44, with one learning rate for every budget and no tuning. Clips are picked round-robin across speakers, and every run is scored on all 1,199 test utterances. Fifteen runs took 72 minutes in total. At a budget of five, the same five of six training speakers appear for every seed, so the variance there reflects clip choice and model randomness, not speaker mix.",
       },
       {
-        title: "Test ideas around the decoder",
-        body: "Retrieval of similar training utterances was compared with 50 matched random draws. A six-speaker prototype probe compared adapted and unadapted embeddings. An anomaly gate flagged corrupted audio using a threshold set on development data only.",
+        title: "Test retrieval, speakers and anomalies around the decoder",
+        body: "Retrieval: 300 training supports and 100 test queries, attention-masked mean pooling of adapted MMS hidden states, cosine ranking, compared with 50 matched random draws and a 2,000-sample bootstrap. Speaker probe: 50 episodes, six speakers, five support and five query clips each, adapted against unadapted embeddings on identical episodes. Anomaly gate: nearest-support cosine distance with the threshold set at the 95th percentile of 200 clean development clips, then tested on 100 clean and 100 corrupted test clips (34 with 0-dB noise, 33 clipped, 33 with a 40% time mask).",
       },
       {
         title: "Write down what is not shown",
-        body: "The paper ends each module with a claim-boundary table, for example that retrieval validates a selector and not an ASR improvement, because a CTC decoder cannot consume retrieved examples.",
+        body: "The paper ends with a claim-boundary table for every module, for example that retrieval validates a selector and not an ASR improvement, because a CTC decoder cannot consume retrieved examples. It also places the result next to published Marathi numbers and says which of them are not comparable.",
+      },
+      {
+        title: "Say how AI tools were used",
+        body: "The paper's disclosure states that ChatGPT, Claude and GLM-5.2 helped with code review, debugging, experiment planning, documentation, language editing and LaTeX formatting. They did not collect or alter the dataset, run the GPU experiments, train models or create measurements. We chose the research scope and implemented and ran the experiments.",
       },
     ],
     results: {
@@ -358,6 +368,49 @@ export const PROJECTS: Project[] = [
         "In the speaker probe, adapted embeddings scored 30.80% against 36.40% unadapted, with chance at 16.67%. Adaptation reduced speaker separability.",
         "The anomaly gate reached 0.854 AUROC, 0.890 AUPRC, 0.915 precision and 0.650 recall. It caught 100% of time-masked clips and 82.35% of 0-dB noise clips, but only 12.12% of the clipping corruption.",
       ],
+      extraTables: [
+        {
+          caption:
+            "SMILE-inspired retrieval against 50 matched random repetitions (300 supports, 100 queries). Difference is retrieved minus random, with a 95% bootstrap interval. Every interval excludes zero.",
+          columns: ["K", "Metric", "Retrieved", "Random", "Difference", "95% CI"],
+          rows: [
+            ["1", "Best Jaccard", "0.0188", "0.0071", "0.0117", "[0.0057, 0.0183]"],
+            ["1", "Hit@K / MRR@K / nDCG@K", "0.2700", "0.1100", "0.1600", "[0.0798, 0.2468]"],
+            ["2", "Best Jaccard", "0.0268", "0.0139", "0.0130", "[0.0057, 0.0205]"],
+            ["2", "Hit@K", "0.3800", "0.2110", "0.1690", "[0.0718, 0.2674]"],
+            ["5", "Best Jaccard", "0.0411", "0.0259", "0.0152", "[0.0081, 0.0227]"],
+            ["5", "Hit@K", "0.5300", "0.3854", "0.1446", "[0.0596, 0.2320]"],
+            ["5", "MRR@K", "0.3633", "0.2019", "0.1615", "[0.0908, 0.2359]"],
+            ["5", "nDCG@K", "0.3834", "0.2438", "0.1396", "[0.0743, 0.2039]"],
+          ],
+          highlight: 4,
+        },
+        {
+          caption:
+            "Published Marathi ASR numbers for context, not a leaderboard. Only the first two rows share utterances, normalisation and decoder.",
+          columns: ["System", "Benchmark", "Result", "Comparability"],
+          rows: [
+            ["This work", "Common Voice test", "7.33 CER / 35.66 WER", "Matched to the next row only"],
+            ["MMS-Marathi reference", "Same test utterances", "7.74 CER / 36.65 WER", "Direct same-split baseline"],
+            ["IndicWav2Vec", "MUCS Marathi", "11.7 WER", "Different corpus and language model"],
+            ["MMS (published)", "FLEURS Marathi", "6.6 CER", "Different corpus, external language model"],
+          ],
+          highlight: 0,
+          textual: true,
+        },
+        {
+          caption: "What each module shows and what it does not, as stated in the paper.",
+          columns: ["Module", "Executed headline", "Does not establish"],
+          rows: [
+            ["Full-data ASR", "7.33% CER, 35.66% WER; CER interval below zero", "Multi-seed or cross-corpus superiority"],
+            ["Few-shot ASR", "30.33 / 90.90 at 5; 8.66 / 40.80 at 100", "Beating the pretrained reference"],
+            ["Retrieval", "Positive differences at every K", "Lexical causality or a CTC improvement"],
+            ["Speaker probe", "30.80% adapted vs 36.40% unadapted", "Phoneme prototypes or an ASR gain"],
+            ["Anomaly gate", "AUROC 0.854, recall 0.650", "Real-world outliers or transcription benefit"],
+          ],
+          textual: true,
+        },
+      ],
     },
     lessons: [
       {
@@ -378,6 +431,9 @@ export const PROJECTS: Project[] = [
       "Six training speakers, so results say little about speaker or dialect generalisation.",
       "Retrieval confounds such as clip duration and speaker identity were not measured.",
       "The anomaly benchmark is synthetic and says nothing about real-world outliers or transcription benefit.",
+      "Audio duration statistics and the substitution, deletion and insertion breakdown were not saved, so they are not reported.",
+      "Empty-output rate was not measured, so blank collapse at five utterances is inferred from error rates, not verified.",
+      "The probe difference has separate intervals for each side but no paired interval, and the anomaly gate was not tested on downstream transcription quality.",
       "The code is not public yet.",
     ],
     future: [

@@ -9,7 +9,7 @@ export function ResultsTable({ table }: { table: Table }) {
         <thead>
           <tr className="border-b border-rule font-mono text-xs uppercase tracking-[0.1em] text-muted">
             {table.columns.map((c, i) => (
-              <th key={c} scope="col" className={`px-4 py-3 font-normal ${i > 1 ? "text-right" : ""}`}>
+              <th key={c} scope="col" className={`px-4 py-3 font-normal ${i > 1 && !table.textual ? "text-right" : ""}`}>
                 {c}
               </th>
             ))}
@@ -22,7 +22,7 @@ export function ResultsTable({ table }: { table: Table }) {
               className={`border-b border-rule last:border-b-0 ${r === table.highlight ? "bg-accent/10 font-medium" : ""}`}
             >
               {row.map((cell, i) => (
-                <td key={i} className={`px-4 py-3 ${i > 1 ? "text-right font-mono" : ""}`}>
+                <td key={i} className={`px-4 py-3 ${i > 1 && !table.textual ? "text-right font-mono" : ""}`}>
                   {cell}
                 </td>
               ))}
