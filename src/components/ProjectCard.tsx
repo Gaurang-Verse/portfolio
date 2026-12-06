@@ -6,7 +6,7 @@ export function ProjectCard({ project, compact = false }: { project: Project; co
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="card-link group flex h-full flex-col rounded-2xl border border-rule bg-paper-2 p-6 sm:p-7"
+      className="card-link spot glass group flex h-full flex-col rounded-2xl p-6 sm:p-7"
     >
       <div className="flex items-start justify-between gap-4">
         <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted">{project.kind}</p>

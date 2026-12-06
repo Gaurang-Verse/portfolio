@@ -29,7 +29,7 @@ export function Research() {
     <Section id="research" eyebrow="§ 08 · Research" title="Research projects and publications">
       <div className="grid gap-6 lg:grid-cols-2">
         <Reveal className="h-full">
-          <article className="h-full rounded-2xl border border-rule bg-paper-2 p-6 sm:p-7">
+          <article className="spot glass h-full rounded-2xl p-6 sm:p-7">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
               MSc capstone · Speech recognition · Co-developed
             </p>
@@ -70,7 +70,7 @@ export function Research() {
         </Reveal>
 
         <Reveal delay={100} className="h-full">
-          <article className="h-full rounded-2xl border border-rule bg-paper-2 p-6 sm:p-7">
+          <article className="spot glass h-full rounded-2xl p-6 sm:p-7">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
               MSc research · Time series · Co-authored
             </p>

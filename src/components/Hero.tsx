@@ -4,16 +4,35 @@ import { HashLink } from "./HashLink";
 import { ArrowDown, ArrowUpRight, Download, Mail } from "lucide-react";
 import { Container } from "./Container";
 import { ResultsPanel } from "./ResultsPanel";
+import { LazySpectrogram } from "./LazySpectrogram";
+import { TypedRoles } from "./TypedRoles";
 import { SITE } from "@/lib/site";
+
+const ROLES = [
+  "AI Engineer",
+  "Machine Learning Engineer",
+  "NLP & Speech Engineer",
+  "Applied AI Engineer",
+];
 
 const LEAD = ["I", "build", "ML", "systems,", "then", "report"];
 const MARKED = ["what", "actually", "held", "up."];
 
-function Words({ words, from }: { words: string[]; from: number }) {
+/**
+ * Each word rises out of its own mask. The mask needs overflow:hidden, which
+ * breaks background-clip:text on an ancestor, so the spectral fill has to be
+ * applied to the inner span of each word rather than to the phrase.
+ */
+function Words({ words, from, fill }: { words: string[]; from: number; fill?: boolean }) {
   return words.map((w, i) => (
     <span key={`${w}-${i}`}>
       <span className="word">
-        <span style={{ "--i": from + i } as React.CSSProperties}>{w}</span>
+        <span
+          className={fill ? "marker" : undefined}
+          style={{ "--i": from + i } as React.CSSProperties}
+        >
+          {w}
+        </span>
       </span>{" "}
     </span>
   ));
@@ -27,7 +46,7 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="relative overflow-hidden">
       <div aria-hidden className="hero-glow absolute inset-0" />
       <div aria-hidden className="hero-grid absolute inset-0" />
-      <Container className="relative grid gap-14 py-16 sm:py-24 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-12 lg:py-16">
+      <Container className="relative grid gap-12 py-12 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-12 lg:py-12">
         <div>
           <p
             className="fade-up inline-flex items-center gap-3 rounded-full border border-rule bg-paper/80 px-4 py-1.5 font-mono text-xs text-muted"
@@ -42,16 +61,21 @@ export function Hero() {
             className="mt-6 font-serif text-[2.6rem] leading-[1.06] tracking-tight sm:text-6xl lg:text-[3.5rem]"
           >
             <Words words={LEAD} from={0} />
-            <span className="marker">
-              <Words words={MARKED} from={LEAD.length} />
-            </span>
+            <Words words={MARKED} from={LEAD.length} fill />
+            <span aria-hidden className="marker-rule mt-3" />
           </h1>
 
           <p
             className="fade-up mt-7 font-mono text-sm tracking-wide text-muted"
             style={{ "--d": "900ms" } as React.CSSProperties}
           >
-            {SITE.name} · {SITE.role} · {SITE.location}
+            {SITE.name} · {SITE.location}
+          </p>
+          <p
+            className="fade-up mt-1 font-mono text-base tracking-wide text-ink sm:text-lg"
+            style={{ "--d": "950ms" } as React.CSSProperties}
+          >
+            <TypedRoles roles={ROLES} />
           </p>
 
           <p
@@ -96,6 +120,12 @@ export function Hero() {
 
         <div className="fade-up" style={{ "--d": "700ms" } as React.CSSProperties}>
           <ResultsPanel />
+        </div>
+      </Container>
+
+      <Container className="relative pb-14 sm:pb-16">
+        <div className="fade-up" style={{ "--d": "1350ms" } as React.CSSProperties}>
+          <LazySpectrogram />
         </div>
       </Container>
     </section>

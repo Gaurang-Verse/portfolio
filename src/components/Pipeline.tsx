@@ -13,7 +13,7 @@ export function Pipeline({ steps, label }: { steps: Step[]; label: string }) {
         {steps.map((s, i) => (
           <li
             key={s.label}
-            className="step relative rounded-xl border border-rule bg-paper-2 p-4"
+            className="step relative rounded-xl border border-rule bg-paper-2/70 p-4"
             style={{ "--i": i } as React.CSSProperties}
           >
             <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</span>

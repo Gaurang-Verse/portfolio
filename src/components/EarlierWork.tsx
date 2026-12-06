@@ -36,7 +36,7 @@ export function EarlierWork() {
               href={it.repo}
               target="_blank"
               rel="noopener noreferrer"
-              className="card-link group flex h-full flex-col rounded-2xl border border-rule bg-paper-2 p-6"
+              className="card-link spot glass group flex h-full flex-col rounded-2xl p-6"
             >
               <div className="flex items-start justify-between gap-4">
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted">

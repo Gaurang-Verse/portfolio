@@ -27,7 +27,7 @@ function Chart({
             <span className="truncate text-muted">{r.label}</span>
             <span className="h-2.5 rounded-full bg-rule">
               <span
-                className={`bar block h-full rounded-full ${r.highlight ? "bg-accent" : "bg-ink/30"}`}
+                className={`bar block h-full rounded-full ${r.highlight ? "bg-gradient-to-r from-sig-2 to-sig-3" : "bg-ink/25"}`}
                 style={{ width: `${(r.value / max) * 100}%`, "--i": i } as React.CSSProperties}
               />
             </span>
@@ -45,7 +45,7 @@ function Chart({
 /** Hero panel: two real results from the public repositories, drawn as bars. */
 export function ResultsPanel() {
   return (
-    <Reveal className="rounded-2xl border border-rule bg-paper-2 p-6 sm:p-7">
+    <Reveal className="spot glass rounded-2xl p-6 sm:p-7">
       <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
         Measured, not estimated
       </p>

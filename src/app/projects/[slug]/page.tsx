@@ -139,7 +139,7 @@ export default async function ProjectPage({
         </div>
 
         <dl
-          className="fade-up mt-12 grid grid-cols-1 gap-6 rounded-2xl border border-rule bg-paper-2 p-6 sm:grid-cols-3"
+          className="fade-up glass mt-12 grid grid-cols-1 gap-6 rounded-2xl p-6 sm:grid-cols-3"
           style={{ "--d": "340ms" } as React.CSSProperties}
         >
           {project.metrics.map((m) => (
@@ -263,7 +263,7 @@ export default async function ProjectPage({
         <div className="border-t border-rule pt-10">
           <Link
             href={`/projects/${next.slug}`}
-            className="card-link group flex items-center justify-between gap-6 rounded-2xl border border-rule bg-paper-2 p-6"
+            className="card-link spot glass group flex items-center justify-between gap-6 rounded-2xl p-6"
           >
             <span>
               <span className="block font-mono text-xs uppercase tracking-[0.12em] text-muted">

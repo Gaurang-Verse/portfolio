@@ -30,7 +30,7 @@ export function Education() {
       <div className="grid gap-6 lg:grid-cols-2">
         {SCHOOLS.map((s, i) => (
           <Reveal key={s.degree} delay={i * 100} className="h-full">
-            <article className="h-full rounded-2xl border border-rule bg-paper-2 p-6 sm:p-7">
+            <article className="spot glass h-full rounded-2xl p-6 sm:p-7">
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted">{s.dates}</p>
               <h3 className="mt-3 font-serif text-2xl leading-tight tracking-tight">{s.degree}</h3>
               <p className="mt-1 text-muted">{s.school}</p>

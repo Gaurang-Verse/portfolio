@@ -1,10 +1,13 @@
 import type { ResultsTable as Table } from "@/data/projects";
 
 export function ResultsTable({ table }: { table: Table }) {
+  // Each scrollable region needs a label of its own, since a page can carry
+  // several tables.
+  const label = `${table.caption.split(".")[0]}, scrollable table`;
   return (
     <figure>
       <figcaption className="mb-3 text-sm text-muted">{table.caption}</figcaption>
-      <div className="overflow-x-auto rounded-xl border border-rule" tabIndex={0} role="region" aria-label="Results table, scrollable">
+      <div className="overflow-x-auto rounded-xl border border-rule" tabIndex={0} role="region" aria-label={label}>
       <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
         <thead>
           <tr className="border-b border-rule font-mono text-xs uppercase tracking-[0.1em] text-muted">

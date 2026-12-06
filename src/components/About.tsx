@@ -33,7 +33,7 @@ export function About() {
           </p>
         </div>
 
-        <dl className="self-start rounded-2xl border border-rule bg-paper-2 p-6">
+        <dl className="glass self-start rounded-2xl p-6">
           {FACTS.map(([k, v], i) => (
             <div
               key={k}

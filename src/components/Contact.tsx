@@ -30,7 +30,7 @@ export function Contact() {
           </div>
         </div>
 
-        <ul className="self-start rounded-2xl border border-rule bg-paper-2 p-2">
+        <ul className="glass self-start rounded-2xl p-2">
           <li>
             <EmailMenu email={SITE.email} subject={subject} variant="row" />
           </li>
