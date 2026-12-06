@@ -2,6 +2,8 @@
 
 Source code for my personal portfolio website.
 
+**Live site: https://gaurang-kumbhar.vercel.app**
+
 I am an AI and machine learning engineer (MSc Computing, Artificial Intelligence, Dublin City University). The site presents my projects as case studies that state the result, how it was evaluated and the known limits.
 
 ## Design
