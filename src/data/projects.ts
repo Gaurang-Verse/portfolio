@@ -282,6 +282,7 @@ export const PROJECTS: Project[] = [
     year: "2026",
     kind: "Speech AI · MSc capstone · Team of two",
     stack: ["Python", "PyTorch", "Hugging Face Transformers", "MMS-1B", "CTC", "torchaudio", "jiwer", "Prototypical Networks"],
+    repo: "https://github.com/Gaurang-Verse/marathi-asr-few-shot",
     metrics: [
       { value: "7.33%", label: "Character error rate, 1,199 test utterances" },
       { value: "30% to 9%", label: "CER from 5 to 100 labelled utterances" },
@@ -293,7 +294,7 @@ export const PROJECTS: Project[] = [
       evaluation:
         "Mozilla Common Voice Marathi with 1,308 training, 972 development and 1,199 test utterances from 6, 7 and 48 speakers, with no speaker overlap. Training ran a fixed 1,000 steps with no checkpoint selection on development data. Greedy CTC decoding, no language model, CER and WER from jiwer.",
       limits:
-        "The full-data result is one training run. Only six training speakers, so the budget curve measures data efficiency, not speaker generalisation. Only CER has a significance interval, not WER. Every few-shot budget, even 100 utterances, stays worse than the pretrained reference. The code is not public yet.",
+        "The full-data result is one training run. Only six training speakers, so the budget curve measures data efficiency, not speaker generalisation. Only CER has a significance interval, not WER. Every few-shot budget, even 100 utterances, stays worse than the pretrained reference.",
     },
     problem:
       "Adapting a billion-parameter multilingual speech model to Marathi is expensive, and labelled Marathi speech is scarce. How much labelled data does a frozen encoder with a small language package actually need?",
@@ -434,7 +435,7 @@ export const PROJECTS: Project[] = [
       "Audio duration statistics and the substitution, deletion and insertion breakdown were not saved, so they are not reported.",
       "Empty-output rate was not measured, so blank collapse at five utterances is inferred from error rates, not verified.",
       "The probe difference has separate intervals for each side but no paired interval, and the anomaly gate was not tested on downstream transcription quality.",
-      "The code is not public yet.",
+      "The repository holds the notebook and paper. The dataset, checkpoints and result files are too large for Git and live on Google Drive. The notebook also contains a larger extended protocol whose results are not in the paper, so none are claimed here.",
     ],
     future: [
       "Repeat the full-data run over several seeds.",

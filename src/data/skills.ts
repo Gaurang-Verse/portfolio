@@ -44,8 +44,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     title: "Speech AI and ASR",
-    skills: s("applied", "MMS-1B encoder", "CTC decoding", "torchaudio", "CER / WER (jiwer)", "Prototypical Networks"),
-    note: "From my MSc research. The code is not public yet.",
+    skills: s("public", "MMS-1B encoder", "CTC decoding", "torchaudio", "CER / WER (jiwer)", "Prototypical Networks"),
+    note: "From my MSc research. The notebook is on GitHub.",
   },
   {
     title: "Generative AI and LLMs",
